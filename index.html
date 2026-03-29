@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For you My Love❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    /* ── Reset & Variables ───────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose:       #e8415a;
+      --blush:      #ffe0e6;
+      --cream:      #fff5f7;
+      --deep:       #7a1530;
+      --text:       #3a0a18;
+      --shadow:     0 8px 40px rgba(232,65,90,0.18);
+      --radius:     18px;
+      --font-head:  'Playfair Display', Georgia, serif;
+      --font-body:  'Lato', Arial, sans-serif;
+      --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(135deg, #ffe4ec 0%, #ffd6e0 50%, #ffb3c6 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ── Pages ───────────────────────────────────────────── */
+    .page {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      animation: fadeIn 0.6s ease both;
+    }
+    .page.active { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Typography ──────────────────────────────────────── */
+    h1, h2 { font-family: var(--font-head); color: var(--deep); line-height: 1.2; }
+    h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); margin-bottom: 10px; text-align:center; }
+    h2 { font-size: clamp(1.3rem, 4vw, 1.9rem); margin-bottom: 8px; }
+
+    .subtitle {
+      font-size: 1rem; color: #b0445a; font-style: italic;
+      margin-bottom: 24px; font-weight: 300; text-align: center;
+    }
+
+    /* ── Card ─────────────────────────────────────────────── */
+    .card, .proposal-card {
+      background: rgba(255,255,255,0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255,180,195,0.5);
+      border-radius: var(--radius);
+      padding: 48px 40px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow), 0 2px 0 rgba(255,255,255,0.9) inset;
+    }
+
+    .lock-icon, .ring-emoji {
+      font-size: 2.8rem; margin-bottom: 14px; display: block;
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.1); }
+    }
+
+    /* ── Input ───────────────────────────────────────────── */
+    input[type="password"] {
+      width: 100%; padding: 14px 18px;
+      border: 2px solid #f5b8c4; border-radius: 50px;
+      font-size: 1rem; font-family: var(--font-body);
+      background: var(--cream); color: var(--text);
+      outline: none; margin-bottom: 8px; letter-spacing: 0.08em;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    input[type="password"]:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 4px rgba(232,65,90,0.12);
+    }
+    input[type="password"]::placeholder { color: #d4919f; }
+
+    /* ── Error ───────────────────────────────────────────── */
+    .error-msg {
+      color: var(--rose); font-size: 0.88rem;
+      min-height: 22px; margin-bottom: 4px; font-weight: 400;
+    }
+
+    /* ── Buttons ─────────────────────────────────────────── */
+    button {
+      display: inline-block; padding: 14px 38px; margin: 16px auto 0;
+      background: linear-gradient(135deg, var(--rose) 0%, #c72d4a 100%);
+      color: #fff; border: none; border-radius: 50px;
+      font-size: 1rem; font-family: var(--font-body); font-weight: 600;
+      letter-spacing: 0.04em; cursor: pointer;
+      box-shadow: 0 4px 18px rgba(232,65,90,0.35);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    button:hover  { transform: translateY(-2px) scale(1.03); box-shadow: 0 8px 28px rgba(232,65,90,0.45); }
+    button:active { transform: translateY(0) scale(0.98); }
+    button:disabled { opacity: 0.7; cursor: default; }
+
+    /* ── Gallery ─────────────────────────────────────────── */
+    .gallery {
+      display: flex; flex-wrap: wrap; gap: 20px;
+      justify-content: center; margin: 24px auto; max-width: 700px;
+    }
+
+    .photo-frame {
+      background: #fff; border: 3px solid #ffe0e6; border-radius: 12px;
+      padding: 10px 10px 28px;
+      box-shadow: 0 4px 20px rgba(232,65,90,0.12);
+      position: relative; max-width: 200px; text-align: center;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .photo-frame:hover { transform: rotate(1.5deg) scale(1.04); box-shadow: 0 10px 32px rgba(232,65,90,0.22); }
+
+    .photo-frame img {
+      width: 180px; height: 180px; object-fit: cover; border-radius: 6px; display: block;
+    }
+
+    .photo-frame.img-missing {
+      display: flex; align-items: center; justify-content: center;
+      width: 200px; height: 220px; background: #fff0f3;
+      color: #c06070; font-size: 0.82rem; border-style: dashed; padding: 16px;
+    }
+
+    .caption {
+      position: absolute; bottom: 6px; left: 0; right: 0;
+      font-size: 0.78rem; color: #b0445a; font-style: italic;
+    }
+
+    /* ── Audio ───────────────────────────────────────────── */
+    .audio-wrap { margin: 20px auto 8px; text-align: center; }
+    .audio-label { font-size: 0.95rem; color: var(--deep); margin-bottom: 8px; font-weight: 600; }
+    audio { border-radius: 50px; outline: none; width: min(320px, 90vw); accent-color: var(--rose); }
+
+    /* ── Love Message Overlay ────────────────────────────── */
+    .love-msg {
+      display: none; position: fixed; inset: 0;
+      background: rgba(255,220,228,0.97);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      z-index: 100; align-items: center; justify-content: center; text-align: center;
+    }
+    .love-msg.visible {
+      display: flex;
+      animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.7); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .love-inner { padding: 40px; max-width: 480px; }
+
+    .big-heart {
+      font-size: 5rem; display: block; margin-bottom: 16px;
+      animation: heartbeat 1s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14%       { transform: scale(1.25); }
+      28%       { transform: scale(1); }
+      42%       { transform: scale(1.15); }
+      70%       { transform: scale(1); }
+    }
+
+    .love-inner h2 { font-size: clamp(1.5rem, 5vw, 2.4rem); margin-bottom: 12px; }
+    .love-inner p  { color: #b0445a; font-size: 1.05rem; font-style: italic; }
+
+    /* ── Floating hearts bg ──────────────────────────────── */
+    .hearts-bg { position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden; }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(0) scale(0.8); opacity: 0; }
+      15%  { opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.1); opacity: 0; }
+    }
+
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      20%      { transform: translateX(-8px); }
+      40%      { transform: translateX(8px); }
+      60%      { transform: translateX(-6px); }
+      80%      { transform: translateX(6px); }
+    }
+
+    /* ── Responsive ──────────────────────────────────────── */
+    @media (max-width: 500px) {
+      .card, .proposal-card { padding: 32px 22px; }
+      .gallery { gap: 14px; }
+      .photo-frame img { width: 150px; height: 150px; }
+      .photo-frame { max-width: 170px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating hearts background -->
+  <div class="hearts-bg" id="heartsBg" aria-hidden="true"></div>
+
+  <!-- ══ PAGE 1 — LOCK ══ -->
+  <div class="page active" id="page-lock">
+    <div class="card">
+      <span class="lock-icon">🔐</span>
+      <h2>Enter Secret Code</h2>
+      <p class="subtitle">Only you know the way in…</p>
+      <input type="password" id="password" placeholder="Type your secret…" autocomplete="off">
+      <div id="errorMsg" class="error-msg" aria-live="polite"></div>
+      <button id="unlockBtn" onclick="checkPassword()">Unlock ❤️</button>
+    </div>
+  </div>
+
+  <!-- ══ PAGE 2 — MEMORIES ══ -->
+  <div class="page" id="page-memories">
+    <h1>Our Memories 📸</h1>
+    <p class="subtitle">Every moment, forever ours.</p>
+
+    <div class="gallery">
+      <!-- Replace img1.jpg / img2.jpg / img3.jpg with your actual photo filenames -->
+      <div class="photo-frame" id="frame1">
+        <img src="img1.jpg" alt="Memory 1"
+             onerror="document.getElementById('frame1').classList.add('img-missing'); document.getElementById('frame1').innerHTML='📷 Add img1.jpg';">
+        <span class="caption">Memory 1</span>
+      </div>
+      <div class="photo-frame" id="frame2">
+        <img src="img2.jpg" alt="Memory 2"
+             onerror="document.getElementById('frame2').classList.add('img-missing'); document.getElementById('frame2').innerHTML='📷 Add img2.jpg';">
+        <span class="caption">Memory 2</span>
+      </div>
+      <div class="photo-frame" id="frame3">
+        <img src="img3.jpg" alt="Memory 3"
+             onerror="document.getElementById('frame3').classList.add('img-missing'); document.getElementById('frame3').innerHTML='📷 Add img3.jpg';">
+        <span class="caption">Memory 3</span>
+      </div>
+    </div>
+
+    <!-- Replace song.mp3 with your actual audio filename -->
+    <div class="audio-wrap">
+      <p class="audio-label">🎵 Our Song</p>
+      <audio controls>
+        <source src="song.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+      </audio>
+    </div>
+
+    <button onclick="goNext()">Next ❤️</button>
+  </div>
+
+  <!-- ══ PAGE 3 — PROPOSAL ══ -->
+  <div class="page" id="page-proposal">
+    <div class="proposal-card">
+      <span class="ring-emoji">💍</span>
+      <h1>Will you be mine forever?</h1>
+      <p class="subtitle">My heart already knows the answer…</p>
+      <button id="yesBtn" onclick="showLove()">Yes 💖</button>
+    </div>
+  </div>
+
+  <!-- ══ LOVE MESSAGE OVERLAY ══ -->
+  <div id="loveMsg" class="love-msg" aria-live="polite">
+    <div class="love-inner">
+      <span class="big-heart">❤️</span>
+      <h2>I Love You Forever❤️</h2>
+      <p>You just made me the happiest person alive.</p>
+    </div>
+  </div>
+
+  <script>
+    /* ── Show a page by id ─────────────────────────────── */
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(function(p) {
+        p.classList.remove('active');
+      });
+      var t = document.getElementById(id);
+      if (!t) return;
+      t.classList.add('active');
+      // re-trigger CSS animation
+      t.style.animation = 'none';
+      void t.offsetHeight;
+      t.style.animation = '';
+      window.scrollTo(0, 0);
+    }
+
+    /* ── Password check ────────────────────────────────── */
+    function checkPassword() {
+      var input   = document.getElementById('password');
+      var errorEl = document.getElementById('errorMsg');
+      var btn     = document.getElementById('unlockBtn');
+      var pass    = input.value.trim();
+
+      if (pass === '') {
+        errorEl.textContent = 'Please enter the secret code 🥺';
+        shakeInput(input);
+        return;
+      }
+
+      if (pass === 'Ammu') {        // ← change your password here
+        errorEl.textContent = '';
+        btn.textContent = 'Opening… ❤️';
+        btn.disabled = true;
+        input.disabled = true;
+        setTimeout(function() { showPage('page-memories'); }, 500);
+      } else {
+        errorEl.textContent = 'Wrong password 😜 Try again!';
+        shakeInput(input);
+        input.value = '';
+      }
+    }
+
+    function shakeInput(el) {
+      el.style.animation = 'none';
+      void el.offsetHeight;
+      el.style.animation = 'shake 0.4s ease';
+      el.addEventListener('animationend', function() {
+        el.style.animation = '';
+      }, { once: true });
+    }
+
+    /* ── Navigate to proposal ──────────────────────────── */
+    function goNext() {
+      showPage('page-proposal');
+    }
+
+    /* ── Show love message ─────────────────────────────── */
+    function showLove() {
+      document.getElementById('loveMsg').classList.add('visible');
+      document.getElementById('yesBtn').disabled = true;
+      spawnConfettiHearts();
+    }
+
+    /* ── Confetti hearts ───────────────────────────────── */
+    function spawnConfettiHearts() {
+      var symbols = ['❤️','💕','💖','💗','💓','💘','🌸','✨'];
+      for (var i = 0; i < 30; i++) {
+        (function(i) {
+          setTimeout(function() {
+            var s = document.createElement('span');
+            s.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            s.style.cssText =
+              'position:fixed;font-size:' + (1 + Math.random() * 1.5) + 'rem;' +
+              'left:' + (Math.random() * 100) + 'vw;top:100vh;' +
+              'pointer-events:none;z-index:999;' +
+              'animation:floatUp ' + (2 + Math.random() * 2) + 's ease forwards';
+            document.body.appendChild(s);
+            setTimeout(function() { s.remove(); }, 4500);
+          }, i * 90);
+        })(i);
+      }
+    }
+
+    /* ── Floating hearts background ────────────────────── */
+    (function() {
+      var bg = document.getElementById('heartsBg');
+      var symbols = ['❤️','💕','💗','🌸'];
+      function spawnOne() {
+        var s = document.createElement('span');
+        s.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        s.style.cssText =
+          'position:absolute;font-size:' + (0.8 + Math.random() * 1.2) + 'rem;' +
+          'left:' + (Math.random() * 100) + '%;bottom:-2rem;opacity:0;' +
+          'animation:floatUp ' + (5 + Math.random() * 4) + 's ease forwards';
+        bg.appendChild(s);
+        setTimeout(function() { s.remove(); }, 9500);
+        setTimeout(spawnOne, 1800 + Math.random() * 2500);
+      }
+      for (var i = 0; i < 6; i++) setTimeout(spawnOne, i * 700);
+    })();
+
+    /* ── Enter key on password input ───────────────────── */
+    document.addEventListener('DOMContentLoaded', function() {
+      var pw = document.getElementById('password');
+      if (pw) {
+        pw.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter') checkPassword();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
